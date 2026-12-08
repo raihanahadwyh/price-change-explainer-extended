@@ -17,7 +17,10 @@ By **RAIHANAH ADAWIYAH BINTI SHAHARUDDIN** · Capstone 1, Scenario 2 · Licence:
 
 <!-- Drag your .mp4 (3 minutes or less, under 10 MB) into this README on GitHub; the link it creates goes here. -->
 
-https://github.com/user-attachments/assets/57cf36e1-d4fd-4db5-8544-3b8f586c47f2
+
+
+https://github.com/user-attachments/assets/e1d3f1ed-7071-4d24-af92-ceb162c41e43
+
 
 ## Who uses it
 
