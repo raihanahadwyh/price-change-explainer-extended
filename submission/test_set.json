@@ -152,7 +152,7 @@
     }
   ],
   "notes": "Q1-Q3 use the sample products. H1-H3 are the products kept unseen while building (same as Scenario 1) and need the full legacy files; they are skipped when only the sample is loaded. Submission K is on an item only the held-out Standing Fan uses.",
-  "verified_by_hand": false,
-  "checked_by": "",
-  "checked_on": ""
+  "verified_by_hand": true,
+  "checked_by": "Raihanah",
+  "checked_on": "2026-12-08"
 }

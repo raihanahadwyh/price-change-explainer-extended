@@ -6,7 +6,7 @@ the item manager approves or rejects it and exports the approved prices for SAP,
 with the approved prices, compared with SAP today and with last year, with an AI answer that groups the suppliers' reasons
 and traces every reason to its submission.
 
-By **YOUR FULL NAME** · Capstone 1, Scenario 2 · Licence: [MIT](LICENSE)
+By **RAIHANAH ADAWIYAH BINTI SHAHARUDDIN** · Capstone 1, Scenario 2 · Licence: [MIT](LICENSE)
 
 > ## Which scenario fits you?
 > This is **Scenario 2**: a new supplier price submission system that the company has to roll out and adopt.
@@ -33,7 +33,7 @@ manager to enter in SAP (ME12).
 ## Install and use (Windows, no programming needed)
 
 1. **Download** `PriceChangeExplainerExtended-Setup-1.0.0.exe` from the
-   [Releases page](https://github.com/YOUR-USERNAME/price-change-explainer-extended/releases/latest).
+   [Releases page](https://github.com/raihanahadwyh/price-change-explainer-extended/releases/latest).
 2. **Run it.** Windows may say *"Windows protected your PC"* because the installer is not code-signed: click **More info**,
    then **Run anyway**. No administrator rights are needed.
 3. **Open** *Price Change Explainer Extended* from the Start menu or the desktop. A black window shows the address
