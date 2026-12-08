@@ -24,3 +24,4 @@ company_files/
 !sample_data/exports/
 !sample_data/company_files/
 legacy-sap-image.tar
+.data*/
