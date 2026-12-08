@@ -72,9 +72,11 @@
 
 <script setup lang="ts">
 interface Status { setupNeeded: boolean, allowedHere: boolean, sampleAvailable: boolean, savedKey: string | null, model: string }
-const { data: status } = await useFetch<Status>('/api/setup/status')
+// Loaded in the browser, not during server rendering: the check needs the browser's real address
+const { data: status } = useFetch<Status>('/api/setup/status', { server: false })
 const key = ref('')
-const model = ref(status.value?.model ?? 'gpt-6-luna')
+const model = ref('gpt-6-luna')
+watch(status, (s) => { if (s?.model) model.value = s.model }, { immediate: true })
 const keyOk = ref(false)
 const keyMsg = ref('')
 const useSample = ref(false)
