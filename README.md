@@ -13,10 +13,10 @@ By **RAIHANAH ADAWIYAH BINTI SHAHARUDDIN** · Capstone 1, Scenario 2 · Licence:
 > If your company is **not ready to change how it works**, go to
 > [Price change explainer](https://github.com/raihanahadwyh/price-change-explainer) (Scenario 1).
 
-## Demo video
+<!--## Demo video-->
 
 <!-- Drag your .mp4 (3 minutes or less, under 10 MB) into this README on GitHub; the link it creates goes here. -->
-VIDEO LINK HERE
+<!--VIDEO LINK HERE-->
 
 ## Who uses it
 
