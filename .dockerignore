@@ -1,0 +1,11 @@
+node_modules
+.output
+.nuxt
+.data
+.env
+*.sqlite*
+test-results
+playwright-report
+dist
+build
+.git

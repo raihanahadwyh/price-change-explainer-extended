@@ -1,0 +1,52 @@
+// Source of docs/architecture.png. Rebuild: dot -Tpng -Gdpi=130 docs/architecture.dot -o docs/architecture.png
+digraph PCE2 {
+  rankdir=TB;
+  graph [fontname="Helvetica", fontsize=11, nodesep=0.4, ranksep=0.5, pad=0.3, bgcolor="white",
+         label="Price Change Explainer Extended (Scenario 2): one Nuxt system, from a supplier's price to SAP and back", labelloc=t, fontsize=15];
+  node  [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#555555"];
+  edge  [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  supplier [label="Supplier\n(browser, phone or desktop)", fillcolor="#e3f4e3", color="#1e8449"];
+  manager  [label="Item manager", fillcolor="#e3f4e3", color="#1e8449"];
+  procure  [label="Procurement", fillcolor="#e3f4e3", color="#1e8449"];
+  admin    [label="Administrator", fillcolor="#e3f4e3", color="#1e8449"];
+
+  subgraph cluster_app {
+    label="Nuxt 4 on Node.js 22 (one process: pages + server routes)\ninstaller: 127.0.0.1 via launcher  ·  Docker: behind a TLS proxy"; style="rounded,filled"; fillcolor="#e8f1fb"; color="#5b8ec9";
+    pages [label="Pages (Vue, server-rendered)\n/supplier  /manager  /procurement  /admin  /setup\nform checks, plain-language errors"];
+    guard [label="Every /api route:\nrequest ID + log · rate limit · size limit · security headers\nsigned-in user read from DB · role check · zod validation", fillcolor="#fff4d6"];
+    wf    [label="submissions.ts\nown items only · reason required · effective date\n>30% change flagged · one pending per item and date\napprove (reason checked) / reject (with reason)"];
+    cost  [label="costing.ts\nSAP rule: average of valid supplier prices / price unit,\nlatest FX rate; approved prices replace a supplier's\nprice from their date · reproduces SAP 48/48"];
+    ai    [label="explain.ts\nserver only · only needed fields · prompt explain_v1\nchecker: quote = submitted reason, direction, no new numbers\nfallback · per-user limit · daily cost cap · ai_calls log"];
+    imp   [label="import job (re-runnable, read only)\nSAP list reports + SE16 + 4 Excel layouts + Old BOM\ncontrol totals · unknown suppliers flagged"];
+    exp   [label="SAP export file\nSAP-<time>.csv (ME12 fields)"];
+  }
+
+  db [label="SQLite (node:sqlite, WAL)\nusers · submissions · audit_log (append-only triggers)\nlegacy copy: products, BOM, SAP prices, FX, old BOM\nai_calls · import_runs · schema_migrations", shape=cylinder, fillcolor="#f6f6f6"];
+  bkp [label="backups/\nVACUUM INTO, tested restore", shape=folder, fillcolor="#f6f6f6"];
+  openai [label="OpenAI API\n(key on the server only)", fillcolor="#fde2e2", color="#c0392b"];
+
+  subgraph cluster_legacy {
+    label="Legacy system (never written to by this system)"; style="rounded,filled"; fillcolor="#eeeeee"; color="#999999";
+    sap  [label="SAP (Docker)\nME12 info records", fillcolor="#dddddd"];
+    files [label="exports/  +  company_files/\n(read only)"];
+    sap -> files [label="EXPORT screen", style=dashed];
+  }
+
+  supplier -> pages [label="1 submits price + reason"];
+  manager -> pages [label="3 approves / rejects"];
+  procure -> pages [label="6 asks why"];
+  admin -> pages [label="accounts, import, AI settings"];
+  pages -> guard -> wf;
+  guard -> cost; guard -> ai; guard -> imp;
+  wf -> db [label="2 pending\n4 approved + audit"];
+  wf -> exp [label="5 export approved"];
+  exp -> manager [label="5 file", style=dashed];
+  manager -> sap [label="5 enters in ME12\n(by hand: no write access)", style=dashed, color="#c0392b"];
+  files -> imp [label="7 next export\n→ Import again"];
+  imp -> db;
+  cost -> db [dir=both, label="re-cost"];
+  ai -> cost;
+  ai -> openai [dir=both, label="items + reasons in <data>\n→ themes + quotes (checked)"];
+  db -> bkp [style=dotted, label="npm run backup"];
+}

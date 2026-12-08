@@ -1,0 +1,22 @@
+# docker compose up -d   (settings come from .env, see .env.example; the legacy files are mounted read only)
+services:
+  app:
+    build: .
+    image: price-change-explainer-extended:1.0.0
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      EXPORTS_DIR: /legacy/exports
+      COMPANY_FILES_DIR: /legacy/company_files
+      SETUP_COMPLETE: "1"
+    ports:
+      - "127.0.0.1:3000:3000"   # put a TLS reverse proxy in front for other computers, then set NUXT_SESSION_COOKIE_SECURE=true
+    volumes:
+      - pce-data:/data
+      - ${LEGACY_EXPORTS_DIR:-./sample_data/exports}:/legacy/exports:ro
+      - ${LEGACY_COMPANY_FILES_DIR:-./sample_data/company_files}:/legacy/company_files:ro
+    restart: unless-stopped
+    stop_grace_period: 20s
+
+volumes:
+  pce-data:

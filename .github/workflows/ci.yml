@@ -1,0 +1,33 @@
+# PR-13: lint, type check, tests and build on every push; then the end-to-end test against the build.
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx nuxt prepare
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit and workflow tests
+        run: npm test
+      - name: Production dependencies have no high or critical issue
+        run: npm audit --omit=dev --audit-level=high
+      - name: Build
+        run: npm run build
+      - name: End-to-end test (main journey)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - name: The Docker image builds
+        run: docker build -t pce-ci .
